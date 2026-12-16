@@ -31,7 +31,11 @@ def read_config(character : str):
   if name == "narrator":
     return {"name": "narrator"}
         
-  clan = customize.BREEZECLAN if "breezeclan" in lst else customize.MARSHCLAN
+  clan = customize.OUTSIDER
+  if "breezeclan" in lst:
+    clan = customize.BREEZECLAN
+  elif "marshclan" in lst:
+    clan = customize.MARSHCLAN
   status = "players" if "players" in lst else "npcs"
   icons = customize.icons
   icon = icons.get(name, icons[clan])
